@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City Skyline Music Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- 隐藏的音频元素，作为 Web Audio 的播放与分析源 -->
+  <audio id="audio" crossorigin="anonymous"></audio>
+
+  <!-- 控制面板 -->
+  <div id="panel">
+    <h1>City Skyline Visualizer</h1>
+
+    <label class="row file">
+      <span>打开本地音乐</span>
+      <input type="file" id="file" accept="audio/*" />
+    </label>
+
+    <div class="row">
+      <button id="playBtn" disabled>▶ 播放</button>
+      <span id="trackName" class="track">未选择文件</span>
+    </div>
+
+    <label class="row">
+      <span>闪电节奏频段</span>
+      <select id="band">
+        <option value="bass">Bass 低频</option>
+        <option value="mid" selected>Mid 中频</option>
+        <option value="treble">Treble 高频</option>
+      </select>
+    </label>
+
+    <label class="row">
+      <span>闪电亮度 <b id="boltVal">0.85</b></span>
+      <input type="range" id="boltBrightness" min="0" max="1" step="0.01" value="0.85" />
+    </label>
+
+    <label class="row">
+      <span>背景亮度 <b id="skyVal">0.18</b></span>
+      <input type="range" id="skyBrightness" min="0" max="0.8" step="0.01" value="0.18" />
+    </label>
+
+    <label class="row">
+      <span>闪电灵敏度 <b id="sensVal">1.35</b></span>
+      <input type="range" id="sensitivity" min="1.05" max="2.2" step="0.01" value="1.35" />
+    </label>
+
+    <p class="hint">提示：选择本地音乐文件后点击播放。</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
